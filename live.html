@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live-Produktionen – Anna Egger</title>
+<meta name="description" content="Live-Produktionen von Anna Egger.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/vt323@5/index.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="hud tl"><span class="blink">●</span> REC</div>
+<div class="hud tr">SP <span class="battery"></span><br><span id="tc">00:00:00:00</span></div>
+<div class="hud bl">▶ PLAY</div>
+<div class="hud br" id="date"></div>
+
+<header class="menubar">
+  <div class="wrap">
+    <a class="brand" href="index.html">Anna Egger</a>
+    <nav>
+      <a href="index.html#arbeiten">Arbeiten</a>
+      <a href="index.html#ueber">Über mich</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="page-head">
+    <a class="back" href="index.html#arbeiten">← Zur Übersicht</a>
+    <div class="kicker" style="margin-top:22px">Live · Sport · Konzerte</div>
+    <h1>Live-Produktionen</h1>
+    <p>Livestreams von Sportevents und Konzerten, von der Planung bis zur Regie.</p>
+  </div>
+
+  <section style="padding-top:8px">
+    <div id="projects"></div>
+  </section>
+
+  <div class="next">
+    <a class="btn back-btn" href="fernsehen.html">← Fernsehbeiträge</a>
+    <a class="btn dark" href="social-media.html">Weiter: Social Media</a>
+  </div>
+
+  <footer>
+    <span>© <span id="year"></span> Anna Egger · Wien</span>
+    <span>Zuletzt aktualisiert: <span id="updated"></span></span>
+  </footer>
+</main>
+
+<script src="main.js"></script>
+<script>
+/* ============================================================
+   DEINE VIDEOS – nur hier bearbeiten
+   video:    YouTube- oder Vimeo-Link (normaler Link reicht)
+   vertical: true für Hochformat (TikTok/Reels), sonst false
+   desc:     deine Erklärung zum Video (ein paar Sätze)
+   Leeres video: "" zeigt ein Testbild an.
+   Mehr Videos: einen Block { ... }, kopieren und einfügen.
+   ============================================================ */
+const projects = [
+  {
+    title: "Livestream: Sport",
+    year: "2026",
+    role: "Konzept · Produktion · Live-Regie",
+    desc: "Hier kommt deine Erklärung zum Livestream hin.",
+    tools: "Mehrkamera-Setup, Live-Mischung",
+    video: "",
+    vertical: false
+  },
+  {
+    title: "Livestream: Konzert",
+    year: "2026",
+    role: "Produktion · Live-Regie",
+    desc: "Hier kommt deine Erklärung zum Livestream hin.",
+    tools: "Mehrkamera-Setup, Live-Mischung",
+    video: "",
+    vertical: false
+  }
+];
+
+renderProjects(projects, document.getElementById("projects"));
+</script>
+</body>
+</html>

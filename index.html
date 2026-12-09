@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anna Egger – Schnitt, Kamera & Live-Produktion</title>
+<meta name="description" content="Portfolio von Anna Egger: Fernsehbeiträge, Live-Produktionen und Social Media aus Wien.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/vt323@5/index.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="hud tl"><span class="blink">●</span> REC</div>
+<div class="hud tr">SP <span class="battery"></span><br><span id="tc">00:00:00:00</span></div>
+<div class="hud bl">▶ PLAY</div>
+<div class="hud br" id="date"></div>
+
+<header class="menubar">
+  <div class="wrap">
+    <a class="brand" href="#top">Anna Egger</a>
+    <nav>
+      <a href="#arbeiten">Arbeiten</a>
+      <a href="#ueber">Über mich</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <div class="hero">
+    <div>
+      <div class="kicker">Video · Live · Postproduktion · Wien</div>
+      <h1>Schnitt, Kamera und <span style="white-space:nowrap">Live-Produktion.</span></h1>
+      <p>Ich bin Anna, Medientechnikerin aus Wien. Ich schneide Magazinbeiträge, produziere Livestreams von Sport und Konzerten und mache Kurzvideos für Social Media.</p>
+      <div class="actions">
+        <a class="btn dark" href="#arbeiten">Arbeiten ansehen</a>
+        <a class="btn" href="#kontakt">Kontakt</a>
+      </div>
+    </div>
+    <figure class="photo">
+      <img src="anna1.png" alt="Foto von Anna Egger" onerror="this.parentNode.classList.add('missing')">
+      <figcaption class="cap" aria-hidden="true"><span>● REC</span><span>ANNA</span></figcaption>
+    </figure>
+  </div>
+
+  <section id="arbeiten">
+    <div class="sec-head"><h2>Arbeiten</h2><span class="count">03 Bereiche</span></div>
+    <div id="categories"></div>
+  </section>
+
+  <section id="ueber" style="border-top:1px solid var(--ink)">
+    <div class="sec-head"><h2>Über mich</h2></div>
+    <div class="about">
+      <div>
+        <p>Ich habe Medientechnik mit Schwerpunkt TV- und Liveproduktion studiert und zwischendurch Informatik an der TU Wien. Deshalb denke ich bei Produktionen auch die technische Seite mit.</p>
+        <p>Am liebsten arbeite ich an Live-Produktionen und am Schnittplatz. Privat mache ich Kurzvideos für TikTok.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Standort</dt><dd>Wien</dd></div>
+        <div><dt>Ausbildung</dt><dd>Medientechnik</dd></div>
+        <div><dt>Software</dt><dd>Premiere Pro, DaVinci Resolve</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="kontakt">
+    <div class="sec-head"><h2>Kontakt</h2></div>
+    <div class="win contact">
+      <div class="titlebar"><span class="lights"><i></i><i></i><i></i></span>Neue Nachricht</div>
+      <div class="win-body">
+        <div>
+          <div class="big">Projekt, Job oder Idee? Schreib mir.</div>
+          <a class="mail" href="mailto:DEINE@EMAIL.at">DEINE@EMAIL.at</a>
+        </div>
+        <div class="links">
+          <a class="btn dark" href="mailto:DEINE@EMAIL.at">E-Mail</a>
+          <a class="btn ext" href="https://www.linkedin.com/in/DEIN-PROFIL" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn dl" href="lebenslauf.pdf" target="_blank">Lebenslauf (PDF)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© <span id="year"></span> Anna Egger · Wien</span>
+    <span>Zuletzt aktualisiert: <span id="updated"></span></span>
+  </footer>
+</main>
+
+<script src="main.js"></script>
+<script>
+/* ============================================================
+   DEINE BEREICHE – nur hier bearbeiten
+   video: optional ein Vorschau-Video (YouTube/Vimeo-Link)
+   image: optional ein Vorschaubild, z. B. "vorschau-tv.jpg"
+   Ist beides leer, erscheint ein Testbild.
+   ============================================================ */
+const categories = [
+  {
+    title: "Fernsehbeiträge",
+    tag: "Schnitt · Kamera",
+    desc: "Magazinbeiträge und Segmente fürs Fernsehen, unter anderem für das Kulinarik-Magazin Genuss.TV.",
+    link: "fernsehen.html",
+    button: "Fernsehbeiträge ansehen",
+    video: "",
+    image: "",
+    vertical: false
+  },
+  {
+    title: "Live-Produktionen",
+    tag: "Konzept · Produktion · Live-Regie",
+    desc: "Livestreams von Sportevents und Konzerten in Wien und der Steiermark.",
+    link: "live.html",
+    button: "Live-Produktionen ansehen",
+    video: "",
+    image: "",
+    vertical: false
+  },
+  {
+    title: "Social Media",
+    tag: "Idee · Dreh · Schnitt",
+    desc: "Kurzvideos im Hochformat für TikTok.",
+    link: "social-media.html",
+    button: "Social Media ansehen",
+    video: "",
+    image: "",
+    vertical: true
+  }
+];
+
+renderCategories(categories, document.getElementById("categories"));
+</script>
+</body>
+</html>

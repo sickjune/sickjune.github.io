@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Media – Anna Egger</title>
+<meta name="description" content="Social Media von Anna Egger.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/vt323@5/index.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="hud tl"><span class="blink">●</span> REC</div>
+<div class="hud tr">SP <span class="battery"></span><br><span id="tc">00:00:00:00</span></div>
+<div class="hud bl">▶ PLAY</div>
+<div class="hud br" id="date"></div>
+
+<header class="menubar">
+  <div class="wrap">
+    <a class="brand" href="index.html">Anna Egger</a>
+    <nav>
+      <a href="index.html#arbeiten">Arbeiten</a>
+      <a href="index.html#ueber">Über mich</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="page-head">
+    <a class="back" href="index.html#arbeiten">← Zur Übersicht</a>
+    <div class="kicker" style="margin-top:22px">Social Media · Hochformat</div>
+    <h1>Social Media</h1>
+    <p>Kurzvideos im Hochformat für TikTok, von der Idee über den Dreh bis zum Schnitt.</p>
+  </div>
+
+  <section style="padding-top:8px">
+    <div id="projects"></div>
+  </section>
+
+  <div class="next">
+    <a class="btn back-btn" href="live.html">← Live-Produktionen</a>
+    <a class="btn dark" href="index.html#kontakt">Kontakt aufnehmen</a>
+  </div>
+
+  <footer>
+    <span>© <span id="year"></span> Anna Egger · Wien</span>
+    <span>Zuletzt aktualisiert: <span id="updated"></span></span>
+  </footer>
+</main>
+
+<script src="main.js"></script>
+<script>
+/* ============================================================
+   DEINE VIDEOS – nur hier bearbeiten
+   video:    YouTube- oder Vimeo-Link (normaler Link reicht)
+   vertical: true für Hochformat (TikTok/Reels), sonst false
+   desc:     deine Erklärung zum Video (ein paar Sätze)
+   Leeres video: "" zeigt ein Testbild an.
+   Mehr Videos: einen Block { ... }, kopieren und einfügen.
+   ============================================================ */
+const projects = [
+  {
+    title: "TikTok-Video 1",
+    year: "2026",
+    role: "Idee · Dreh · Schnitt",
+    desc: "Hier kommt deine Erklärung zum Video hin.",
+    tools: "Premiere Pro",
+    video: "",
+    vertical: true
+  },
+  {
+    title: "TikTok-Video 2",
+    year: "2026",
+    role: "Idee · Dreh · Schnitt",
+    desc: "Hier kommt deine Erklärung zum Video hin.",
+    tools: "Premiere Pro",
+    video: "",
+    vertical: true
+  }
+];
+
+renderProjects(projects, document.getElementById("projects"));
+</script>
+</body>
+</html>
