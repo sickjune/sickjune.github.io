@@ -112,25 +112,17 @@
     /* Über mich */
     .about-grid { display: grid; grid-template-columns: 180px 1fr; gap: 26px; align-items: start; }
     .photo { position: relative; width: 180px; aspect-ratio: 4/5; background: #fff; padding: 6px; border: 1px solid #000; box-shadow: 4px 4px 0 #000; }
-    .photo img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.08); transition: filter .4s; }
-    .photo:hover img { filter: grayscale(0); }
-    .photo::after { content: ""; position: absolute; inset: 6px; pointer-events: none; opacity: .18;
-      background: radial-gradient(circle, #000 .8px, transparent 1.2px) 0 0 / 4px 4px; }
+    .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .photo .cap { position: absolute; left: 6px; right: 6px; bottom: 6px; padding: 2px 6px; background: #000; color: #fff;
       font-family: var(--pixel); font-size: 17px; display: flex; justify-content: space-between; z-index: 1; }
     .photo.missing img { display: none; }
     .photo.missing { display: grid; place-items: center; background: radial-gradient(circle, #000 1px, transparent 1.4px) 0 0 / 4px 4px, #fff; }
     .photo.missing::before { content: "AE"; font-size: 40px; font-weight: bold; letter-spacing: -.04em; background: #fff; border: 2px solid #000; padding: 2px 10px; line-height: 1.1; }
-    .photo.missing::after { display: none; }
     .avatar { width: 124px; height: 124px; border: 2px solid #000; box-shadow: 4px 4px 0 #000;
       background: radial-gradient(circle, #000 1px, transparent 1.4px) 0 0 / 4px 4px, #fff;
       display: grid; place-items: center; font-size: 34px; font-weight: bold; letter-spacing: -.04em; }
     .avatar span { background: #fff; padding: 2px 8px; border: 2px solid #000; line-height: 1.1; }
     .about-grid p + p { margin-top: 10px; }
-    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 22px; }
-    .badge { width: 88px; height: 31px; display: grid; place-items: center; text-align: center; line-height: .95;
-      font-size: 9px; font-weight: bold; letter-spacing: .04em; background: #000; color: #fff; border: 1px solid #000; box-shadow: inset 0 0 0 2px #000, inset 0 0 0 3px #fff; }
-    .badge:nth-child(even) { background: #fff; color: #000; box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 3px #000; }
 
     /* Kontakt */
     .contact-list { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -184,25 +176,14 @@
       <div class="titlebar"><span class="lights"><i></i><i></i><i></i></span>Über mich</div>
       <div class="win-body">
         <div class="about-grid">
-          <figure class="photo"><img src="anna.jpg" alt="Foto von Anna Egger" onerror="this.parentNode.classList.add('missing')"><figcaption class="cap" aria-hidden="true"><span>● REC</span><span>ANNA</span></figcaption></figure>
+          <figure class="photo"><img src="anna1.png" alt="Foto von Anna Egger" onerror="this.parentNode.classList.add('missing')"><figcaption class="cap" aria-hidden="true"><span>● REC</span><span>ANNA</span></figcaption></figure>
           <div>
             <div class="label">Hi, ich bin Anna</div>
             <p>Ich habe Medientechnik mit Schwerpunkt TV- und Liveproduktion studiert und zwischendurch Informatik an der TU Wien. Deshalb denke ich bei Produktionen auch die technische Seite mit.</p>
-            <p>Beruflich habe ich im digitalen Werbebereich Kampagnen betreut und weiß, welche Inhalte online funktionieren und wie man das an Kennzahlen misst. Privat mache ich Kurzvideos für TikTok.</p>
+            <p>Am liebsten arbeite ich an Live-Produktionen und am Schnittplatz. Privat mache ich Kurzvideos für TikTok.</p>
           </div>
         </div>
-        <div class="badges">
-          <span class="badge">PREMIERE<br>PRO</span>
-          <span class="badge">DAVINCI<br>RESOLVE</span>
-          <span class="badge">KAMERA</span>
-          <span class="badge">LIVE<br>STREAMING</span>
-          <span class="badge">MOTION<br>GRAPHICS</span>
-          <span class="badge">LIVE<br>REGIE</span>
-          <span class="badge">COLOR<br>GRADING</span>
-          <span class="badge">TIKTOK<br>CONTENT</span>
-          <span class="badge">SOCIAL<br>MEDIA</span>
-          <span class="badge">KAMPAGNEN</span>
-        </div>
+
       </div>
     </section>
 
