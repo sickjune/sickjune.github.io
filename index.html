@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anna Egger – Video & Live-Produktion</title>
+<meta name="description" content="Portfolio von Anna Egger: Schnitt, Kamera, Motion Graphics und Live-Produktion.">
+<style>
+  :root {
+    --bg: #f6f5f1;
+    --fg: #161616;
+    --muted: #6b6b6b;
+    --line: #d9d7d0;
+    --accent: #d2452c;
+    --max: 860px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #121212; --fg: #ecebe6; --muted: #9a9a95; --line: #2c2c2a; --accent: #ff6a4d; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    font-size: 15px; line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  a:hover { color: var(--accent); }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  header { position: sticky; top: 0; background: var(--bg); border-bottom: 1px solid var(--line); z-index: 10; }
+  header .wrap { display: flex; justify-content: space-between; align-items: center; height: 56px; }
+  header .name { font-weight: 700; text-decoration: none; }
+  nav a { margin-left: 20px; text-decoration: none; color: var(--muted); }
+  nav a:hover { color: var(--fg); }
+
+  .hero { padding: 88px 0 56px; }
+  .hero h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; }
+  .hero h1 span { color: var(--accent); }
+  .hero p { margin-top: 20px; color: var(--muted); max-width: 560px; }
+
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  .label { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 28px; }
+
+  .project { margin-bottom: 72px; }
+  .project:last-child { margin-bottom: 0; }
+  .video { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
+  .video.vertical { aspect-ratio: 9 / 16; max-width: 360px; }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video.placeholder {
+    display: flex; align-items: center; justify-content: center;
+    background: repeating-linear-gradient(45deg, var(--line) 0 1px, transparent 1px 12px);
+    border: 1px dashed var(--muted); color: var(--muted); font-size: 13px; text-align: center; padding: 16px;
+  }
+  .meta { display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; margin-top: 16px; }
+  .meta h3 { font-size: 17px; font-weight: 700; }
+  .meta .year { color: var(--muted); }
+  .meta .role { grid-column: 1 / -1; color: var(--accent); font-size: 13px; }
+  .meta .desc { grid-column: 1 / -1; margin-top: 6px; max-width: 640px; }
+  .meta .tools { grid-column: 1 / -1; color: var(--muted); font-size: 13px; margin-top: 4px; }
+
+  .about p { max-width: 620px; margin-bottom: 16px; }
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; margin-top: 32px; }
+  .skills h4 { font-size: 13px; color: var(--muted); font-weight: 400; margin-bottom: 6px; }
+  .skills ul { list-style: none; }
+  .skills li::before { content: "→ "; color: var(--accent); }
+
+  .contact ul { list-style: none; }
+  .contact li { padding: 10px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .contact li span { color: var(--muted); }
+
+  footer { padding: 40px 0 56px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
+
+  @media (max-width: 560px) {
+    nav a { margin-left: 14px; }
+    nav a.hide-sm { display: none; }
+    .hero { padding: 56px 0 40px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="#top" class="name">anna egger</a>
+    <nav>
+      <a href="#arbeiten">arbeiten</a>
+      <a href="#ueber">über mich</a>
+      <a href="#kontakt">kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+
+    <div class="hero">
+      <h1>Schnitt, Kamera &amp; Live-Produktion<span>.</span></h1>
+      <p>Ich bin Anna, Medientechnikerin aus Wien. Ich schneide Magazinbeiträge, produziere Livestreams von Sport und Konzerten und mache Kurzvideos für Social Media.</p>
+    </div>
+
+    <section id="arbeiten">
+      <div class="label">// ausgewählte arbeiten</div>
+      <div id="projects"></div>
+    </section>
+
+    <section id="ueber" class="about">
+      <div class="label">// über mich</div>
+      <p>Ich habe Medientechnik mit Schwerpunkt TV- und Liveproduktion studiert und zwischendurch Informatik an der TU Wien. Deshalb denke ich bei Produktionen auch die technische Seite mit.</p>
+      <p>Beruflich habe ich im digitalen Werbebereich Kampagnen betreut und weiß, welche Inhalte online funktionieren und wie man das an Kennzahlen misst.</p>
+      <div class="skills">
+        <div>
+          <h4>Postproduktion</h4>
+          <ul><li>Adobe Premiere Pro</li><li>DaVinci Resolve</li><li>Motion Graphics</li><li>Color Grading</li></ul>
+        </div>
+        <div>
+          <h4>Produktion</h4>
+          <ul><li>Kamera</li><li>Livestreaming</li><li>Live-Regie</li></ul>
+        </div>
+        <div>
+          <h4>Online</h4>
+          <ul><li>Social-Media-Content</li><li>TikTok / Kurzformat</li><li>Kampagnen &amp; Kennzahlen</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakt" class="contact">
+      <div class="label">// kontakt</div>
+      <ul>
+        <li><span>E-Mail</span><a href="mailto:DEINE@EMAIL.at">DEINE@EMAIL.at</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/DEIN-PROFIL" target="_blank" rel="noopener">linkedin.com/in/DEIN-PROFIL</a></li>
+        <li><span>TikTok</span><a href="https://www.tiktok.com/@DEIN-NAME" target="_blank" rel="noopener">@DEIN-NAME</a></li>
+        <li><span>Lebenslauf</span><a href="lebenslauf.pdf" target="_blank">PDF herunterladen</a></li>
+      </ul>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> Anna Egger · Wien</div>
+</footer>
+
+<script>
+/* ============================================================
+   DEINE PROJEKTE – nur hier bearbeiten
+   video:    YouTube- oder Vimeo-Link (normaler Link reicht)
+   vertical: true für Hochformat (TikTok/Reels), sonst false
+   Leeres video: "" zeigt einen Platzhalter an.
+   Reihenfolge = Reihenfolge auf der Seite (Bestes zuerst!)
+   ============================================================ */
+const projects = [
+  {
+    title: "Showreel 2026",
+    year: "2026",
+    role: "Schnitt · Kamera · Motion Graphics",
+    desc: "Ein Querschnitt meiner Arbeiten aus Live-Produktion, Magazin und Social Media.",
+    tools: "Premiere Pro, DaVinci Resolve",
+    video: "",
+    vertical: false
+  },
+  {
+    title: "Genuss.TV – Magazinbeiträge",
+    year: "2026",
+    role: "Schnitt",
+    desc: "Schnitt von Segmenten für das Kulinarik-Magazin Genuss.TV.",
+    tools: "DaVinci Resolve",
+    video: "",
+    vertical: false
+  },
+  {
+    title: "Livestreams: Sport & Konzerte",
+    year: "2026",
+    role: "Konzept · Produktion · Live-Regie",
+    desc: "Eigenes Live-Streaming-Projekt mit Übertragungen von Sportevents und Konzerten in Wien und der Steiermark.",
+    tools: "Mehrkamera-Setup, Live-Mischung",
+    video: "",
+    vertical: false
+  },
+  {
+    title: "Kurzvideos für TikTok",
+    year: "2026",
+    role: "Idee · Dreh · Schnitt",
+    desc: "Eigene Kurzvideos im Hochformat.",
+    tools: "Premiere Pro",
+    video: "",
+    vertical: true
+  }
+];
+
+/* ---------- ab hier nichts ändern ---------- */
+function toEmbed(url) {
+  if (!url) return null;
+  let m;
+  if ((m = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/)))
+    return "https://www.youtube-nocookie.com/embed/" + m[1] + "?rel=0";
+  if ((m = url.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/)))
+    return "https://player.vimeo.com/video/" + m[1] + (m[2] ? "?h=" + m[2] : "") + (m[2] ? "&" : "?") + "dnt=1";
+  return url;
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+const box = document.getElementById("projects");
+box.innerHTML = projects.map(p => {
+  const src = toEmbed(p.video);
+  const cls = "video" + (p.vertical ? " vertical" : "") + (src ? "" : " placeholder");
+  const media = src
+    ? `<div class="${cls}"><iframe src="${esc(src)}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(p.title)}"></iframe></div>`
+    : `<div class="${cls}">[ Video-Link hier einfügen ]</div>`;
+  return `<article class="project">
+    ${media}
+    <div class="meta">
+      <h3>${esc(p.title)}</h3><span class="year">${esc(p.year)}</span>
+      <span class="role">${esc(p.role)}</span>
+      <p class="desc">${esc(p.desc)}</p>
+      <span class="tools">${esc(p.tools)}</span>
+    </div>
+  </article>`;
+}).join("");
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
