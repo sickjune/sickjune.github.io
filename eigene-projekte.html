@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eigene Projekte – Anna Egger</title>
+<meta name="description" content="Eigene Projekte von Anna Egger.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/vt323@5/index.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="hud tl"><span class="blink">●</span> REC</div>
+<div class="hud tr">SP <span class="battery"></span><br><span id="tc">00:00:00:00</span></div>
+<div class="hud bl">▶ PLAY</div>
+<div class="hud br" id="date"></div>
+
+<header class="menubar">
+  <div class="wrap">
+    <a class="brand" href="index.html">Anna Egger</a>
+    <nav>
+      <a href="index.html#arbeiten">Arbeiten</a>
+      <a href="index.html#ueber">Über mich</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="page-head">
+    <a class="back" href="index.html#arbeiten">← Zur Übersicht</a>
+    <div class="kicker" style="margin-top:22px">Eigene Videos</div>
+    <h1>Eigene Projekte</h1>
+    <p>Videos, die ich aus eigenem Antrieb gedreht und geschnitten habe.</p>
+  </div>
+
+  <section style="padding-top:8px">
+    <div id="projects"></div>
+  </section>
+
+  <div class="next">
+    <a class="btn back-btn" href="social-media.html">← Social Media</a>
+    <a class="btn dark" href="index.html#kontakt">Kontakt aufnehmen</a>
+  </div>
+
+  <footer>
+    <span>© <span id="year"></span> Anna Egger · Wien</span>
+    <span>Zuletzt aktualisiert: <span id="updated"></span></span>
+  </footer>
+</main>
+
+<script src="main.js"></script>
+<script>
+/* ============================================================
+   DEINE VIDEOS – nur hier bearbeiten
+   video:    YouTube-, Vimeo- oder TikTok-Link (normaler Link reicht)
+   vertical: true für Hochformat (TikTok/Reels), sonst false
+   desc:     deine Erklärung zum Video
+   client (Für), team, year (Datum), tools: optional – leer lassen ("") blendet die Zeile aus
+   Leeres video: "" zeigt ein Testbild an.
+   Mehr Videos: einen Block { ... }, kopieren und einfügen.
+   ============================================================ */
+const projects = [
+  {
+    title: "Wanderung auf der Rax",
+    role: "Kamera · Schnitt",
+    desc: "Video, das ich mit einem Camcorder gefilmt habe, um eine bestimmte Ästhetik zu erzielen und nostalgische Gefühle zu vermitteln.",
+    video: "https://www.youtube.com/watch?v=vT3MRQhhAek",
+    vertical: false,
+    client: "",
+    team: "",
+    year: "",
+    tools: ""
+  },
+  {
+    title: "Rom 2018 – Kulturreise",
+    role: "Kamera · Schnitt",
+    desc: "Reisevideo von einer Kulturreise nach Rom.",
+    video: "https://www.youtube.com/watch?v=eXI42kqEFWo",
+    vertical: false,
+    client: "",
+    team: "",
+    year: "2018",
+    tools: ""
+  }
+];
+
+renderProjects(projects, document.getElementById("projects"));
+</script>
+</body>
+</html>

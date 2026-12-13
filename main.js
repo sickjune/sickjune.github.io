@@ -6,11 +6,20 @@
 function toEmbed(url) {
   if (!url) return null;
   let m;
-  if ((m = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/)))
-    return "https://www.youtube-nocookie.com/embed/" + m[1] + "?rel=0";
+  if ((m = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/))) {
+    const t = url.match(/[?&](?:t|start)=(\d+)/);
+    return "https://www.youtube-nocookie.com/embed/" + m[1] + "?rel=0" + (t ? "&start=" + t[1] : "");
+  }
   if ((m = url.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/)))
     return "https://player.vimeo.com/video/" + m[1] + (m[2] ? "?h=" + m[2] + "&" : "?") + "dnt=1";
+  if ((m = url.match(/tiktok\.com\/@[^/]+\/video\/(\d+)/)))
+    return "https://www.tiktok.com/player/v1/" + m[1] + "?description=0&music_info=0";
   return url;
+}
+/* Vorschaubild eines YouTube-Videos */
+function ytThumb(url) {
+  const m = url && url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/);
+  return m ? "https://i.ytimg.com/vi/" + m[1] + "/hqdefault.jpg" : null;
 }
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
 const pad = n => String(n).padStart(2, "0");
@@ -49,8 +58,13 @@ function windowBox(item, filename, inner) {
 
 /* Startseite: Kategorien */
 function renderCategories(list, el) {
-  el.innerHTML = list.map((c, i) => `<article class="case">
-    ${windowBox(c, c.file || "kategorie_" + pad(i + 1) + ".mov", media(c))}
+  el.innerHTML = list.map((c, i) => {
+    const thumb = c.image || ytThumb(c.video);
+    const inner = thumb
+      ? `<a class="video thumb" href="${esc(c.link)}" aria-label="${esc(c.title)} ansehen"><img src="${esc(thumb)}" alt="" loading="lazy"><span class="play">▶</span></a>`
+      : media(c);
+    return `<article class="case">
+    ${windowBox(c, c.file || "kategorie_" + pad(i + 1) + ".mov", inner)}
     <div class="info">
       <div class="num"><b>●</b> ${pad(i + 1)}</div>
       <h3>${esc(c.title)}</h3>
@@ -58,7 +72,14 @@ function renderCategories(list, el) {
       <p>${esc(c.desc)}</p>
       <a class="btn dark" href="${esc(c.link)}">${esc(c.button || "Ansehen")}</a>
     </div>
-  </article>`).join("");
+  </article>`;
+  }).join("");
+}
+
+/* Kurzinfos unter der Erklärung – nur was ausgefüllt ist */
+function facts(p) {
+  const rows = [["Für", p.client], ["Team", p.team], ["Datum", p.year], ["Tools", p.tools]].filter(r => r[1]);
+  return rows.length ? `<dl class="facts">${rows.map(r => `<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join("")}</dl>` : "";
 }
 
 /* Unterseiten: einzelne Projekte */
@@ -70,10 +91,7 @@ function renderProjects(list, el) {
       <h3>${esc(p.title)}</h3>
       <span class="tag">${esc(p.role)}</span>
       <p>${esc(p.desc)}</p>
-      <dl class="facts">
-        <div><dt>Jahr</dt><dd>${esc(p.year)}</dd></div>
-        <div><dt>Tools</dt><dd>${esc(p.tools)}</dd></div>
-      </dl>
+      ${facts(p)}
     </div>
   </article>`).join("");
 }

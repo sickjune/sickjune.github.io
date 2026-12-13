@@ -147,3 +147,10 @@ footer { margin-top: 72px; padding: 18px 0 64px; border-top: 1px solid var(--ink
   .hud { font-size: 18px; } .hud.bl, .hud.br { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; } }
+
+/* Vorschaubilder auf der Startseite */
+.video.thumb { display: block; overflow: hidden; }
+.video.thumb img { filter: grayscale(.35) contrast(1.05); transition: filter .3s, transform .4s; }
+.video.thumb:hover img { filter: none; transform: scale(1.02); }
+.video.thumb .play { position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; margin: -29px 0 0 -29px; display: grid; place-items: center;
+  border-radius: 50%; background: rgba(0,0,0,.65); border: 2px solid #fff; color: #fff; font-size: 20px; padding-left: 4px; }

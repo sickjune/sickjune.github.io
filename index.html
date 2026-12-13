@@ -45,7 +45,7 @@
   </div>
 
   <section id="arbeiten">
-    <div class="sec-head"><h2>Arbeiten</h2><span class="count">03 Bereiche</span></div>
+    <div class="sec-head"><h2>Arbeiten</h2><span class="count">04 Bereiche</span></div>
     <div id="categories"></div>
   </section>
 
@@ -53,13 +53,14 @@
     <div class="sec-head"><h2>Über mich</h2></div>
     <div class="about">
       <div>
-        <p>Ich habe Medientechnik mit Schwerpunkt TV- und Liveproduktion studiert und zwischendurch Informatik an der TU Wien. Deshalb denke ich bei Produktionen auch die technische Seite mit.</p>
-        <p>Am liebsten arbeite ich an Live-Produktionen und am Schnittplatz. Privat mache ich Kurzvideos für TikTok.</p>
+        <p>Seit November 2026 arbeite ich bei oe24.TV als Video Editor und Camera Operator. Dort drehe ich verschiedene TV-Formate und übernehme die Postproduktion inklusive Schnitt und Color-Grading.</p>
+        <p>Ich habe Medientechnik mit Schwerpunkt TV- und Liveproduktion studiert sowie Informatik an der TU Wien.</p>
+        <p>Am liebsten arbeite ich an Live-Produktionen und in der Postproduktion.</p>
       </div>
       <dl class="facts">
         <div><dt>Standort</dt><dd>Wien</dd></div>
-        <div><dt>Ausbildung</dt><dd>Medientechnik</dd></div>
-        <div><dt>Software</dt><dd>Premiere Pro, DaVinci Resolve</dd></div>
+        <div><dt>Ausbildung</dt><dd>Medientechnik, Informatik</dd></div>
+        <div><dt>Software</dt><dd>Premiere Pro, AfterEffects, DaVinci Resolve</dd></div>
       </dl>
     </div>
   </section>
@@ -71,11 +72,10 @@
       <div class="win-body">
         <div>
           <div class="big">Projekt, Job oder Idee? Schreib mir.</div>
-          <a class="mail" href="mailto:DEINE@EMAIL.at">DEINE@EMAIL.at</a>
+          <a class="mail" href="mailto:anna.egger01@gmail.com">anna.egger01@gmail.com</a>
         </div>
         <div class="links">
-          <a class="btn dark" href="mailto:DEINE@EMAIL.at">E-Mail</a>
-          <a class="btn ext" href="https://www.linkedin.com/in/DEIN-PROFIL" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn dark" href="mailto:anna.egger01@gmail.com">E-Mail</a>
           <a class="btn dl" href="lebenslauf.pdf" target="_blank">Lebenslauf (PDF)</a>
         </div>
       </div>
@@ -83,7 +83,7 @@
   </section>
 
   <footer>
-    <span>© <span id="year"></span> Anna Egger · Wien</span>
+    <span>© <span id="year"></span> Anna Egger // Wien</span>
     <span>Zuletzt aktualisiert: <span id="updated"></span></span>
   </footer>
 </main>
@@ -93,39 +93,49 @@
 /* ============================================================
    DEINE BEREICHE – nur hier bearbeiten
    video: optional ein Vorschau-Video (YouTube/Vimeo-Link)
-   image: optional ein Vorschaubild, z. B. "vorschau-tv.jpg"
+   image: optional ein eigenes Vorschaubild, z. B. "vorschau-tv.jpg"
    Ist beides leer, erscheint ein Testbild.
    ============================================================ */
 const categories = [
   {
     title: "Fernsehbeiträge",
-    tag: "Schnitt · Kamera",
-    desc: "Magazinbeiträge und Segmente fürs Fernsehen, unter anderem für das Kulinarik-Magazin Genuss.TV.",
+    tag: "Schnitt und Kamera",
+    desc: "Drei Folgen des Kulinarik-Magazins Genuss.TV mit Eva Mörwald, die ich geschnitten habe.",
     link: "fernsehen.html",
     button: "Fernsehbeiträge ansehen",
-    video: "",
+    video: "https://www.youtube.com/watch?v=fwXPgV4wBLQ",
     image: "",
     vertical: false
   },
   {
     title: "Live-Produktionen",
-    tag: "Konzept · Produktion · Live-Regie",
-    desc: "Livestreams von Sportevents und Konzerten in Wien und der Steiermark.",
+    tag: "Produktion samt Live-Regie",
+    desc: "Live-Produktionen mit einem Team der USTP: ein Konzert einer AC/DC-Coverband, Basketball, Volleyball und die Live-Show „Fake it till you make it“.",
     link: "live.html",
     button: "Live-Produktionen ansehen",
-    video: "",
+    video: "https://www.youtube.com/watch?v=SFZkc43v3i8",
     image: "",
     vertical: false
   },
   {
     title: "Social Media",
-    tag: "Idee · Dreh · Schnitt",
+    tag: "Konzept · Produktion · Schnitt",
     desc: "Kurzvideos im Hochformat für TikTok.",
     link: "social-media.html",
     button: "Social Media ansehen",
-    video: "",
+    video: "https://www.tiktok.com/@krankerjuni/video/7604564480743296278",
     image: "",
     vertical: true
+  },
+  {
+    title: "Eigene Projekte",
+    tag: "Kamera · Schnitt",
+    desc: "Eigene Videos, zum Beispiel eine Wanderung auf der Rax, gefilmt mit einem Camcorder.",
+    link: "eigene-projekte.html",
+    button: "Eigene Projekte ansehen",
+    video: "https://www.youtube.com/watch?v=vT3MRQhhAek",
+    image: "",
+    vertical: false
   }
 ];
 
