@@ -62,7 +62,7 @@ function renderCategories(list, el) {
     const thumb = c.image || ytThumb(c.video);
     const inner = thumb
       ? `<a class="video thumb" href="${esc(c.link)}" aria-label="${esc(c.title)} ansehen"><img src="${esc(thumb)}" alt="" loading="lazy"><span class="play">▶</span></a>`
-      : media(c);
+      : `<a class="video thumb" href="${esc(c.link)}" aria-label="${esc(c.title)} ansehen">${testcard(c.vertical).replace("NO SIGNAL", "▶ ANSEHEN")}</a>`;
     return `<article class="case">
     ${windowBox(c, c.file || "kategorie_" + pad(i + 1) + ".mov", inner)}
     <div class="info">

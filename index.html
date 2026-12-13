@@ -30,9 +30,9 @@
 
   <div class="hero">
     <div>
-      <div class="kicker">Video · Live · Postproduktion · Wien</div>
+      <div class="kicker">Video // Live // Postproduktion // Wien</div>
       <h1>Schnitt, Kamera und <span style="white-space:nowrap">Live-Produktion.</span></h1>
-      <p>Ich bin Anna, Medientechnikerin aus Wien. Ich schneide Magazinbeiträge, produziere Livestreams von Sport und Konzerten und mache Kurzvideos für Social Media.</p>
+      <p>Ich bin Anna, Medientechnikerin aus Wien.</p>
       <div class="actions">
         <a class="btn dark" href="#arbeiten">Arbeiten ansehen</a>
         <a class="btn" href="#kontakt">Kontakt</a>
@@ -53,7 +53,6 @@
     <div class="sec-head"><h2>Über mich</h2></div>
     <div class="about">
       <div>
-        <p>Seit November 2026 arbeite ich bei oe24.TV als Video Editor und Camera Operator. Dort drehe ich verschiedene TV-Formate und übernehme die Postproduktion inklusive Schnitt und Color-Grading.</p>
         <p>Ich habe Medientechnik mit Schwerpunkt TV- und Liveproduktion studiert sowie Informatik an der TU Wien.</p>
         <p>Am liebsten arbeite ich an Live-Produktionen und in der Postproduktion.</p>
       </div>
@@ -71,7 +70,7 @@
       <div class="titlebar"><span class="lights"><i></i><i></i><i></i></span>Neue Nachricht</div>
       <div class="win-body">
         <div>
-          <div class="big">Projekt, Job oder Idee? Schreib mir.</div>
+          <div class="big">Ideen?</div>
           <a class="mail" href="mailto:anna.egger01@gmail.com">anna.egger01@gmail.com</a>
         </div>
         <div class="links">
@@ -93,10 +92,20 @@
 /* ============================================================
    DEINE BEREICHE – nur hier bearbeiten
    video: optional ein Vorschau-Video (YouTube/Vimeo-Link)
-   image: optional ein eigenes Vorschaubild, z. B. "vorschau-tv.jpg"
+   image: optional ein eigenes Vorschaubild, z. B. "tiktok.jpg" (Datei in diesen Ordner legen)
    Ist beides leer, erscheint ein Testbild.
    ============================================================ */
 const categories = [
+  {
+    title: "Live-Produktionen",
+    tag: "Produktion samt Live-Regie",
+    desc: "Live-Produktionen mit einem Team der USTP: ein Konzert einer AC/DC-Coverband, Basketball, Volleyball und die Live-Show „Fake it till you make it“.",
+    link: "live.html",
+    button: "Live-Produktionen ansehen",
+    video: "https://www.youtube.com/watch?v=YO7I7js6AJQ",
+    image: "",
+    vertical: false
+  },
   {
     title: "Fernsehbeiträge",
     tag: "Schnitt und Kamera",
@@ -108,29 +117,19 @@ const categories = [
     vertical: false
   },
   {
-    title: "Live-Produktionen",
-    tag: "Produktion samt Live-Regie",
-    desc: "Live-Produktionen mit einem Team der USTP: ein Konzert einer AC/DC-Coverband, Basketball, Volleyball und die Live-Show „Fake it till you make it“.",
-    link: "live.html",
-    button: "Live-Produktionen ansehen",
-    video: "https://www.youtube.com/watch?v=SFZkc43v3i8",
-    image: "",
-    vertical: false
-  },
-  {
     title: "Social Media",
-    tag: "Konzept · Produktion · Schnitt",
+    tag: "Konzept // Produktion // Schnitt",
     desc: "Kurzvideos im Hochformat für TikTok.",
     link: "social-media.html",
     button: "Social Media ansehen",
     video: "https://www.tiktok.com/@krankerjuni/video/7604564480743296278",
-    image: "",
+    image: "tiktok.jpg",
     vertical: true
   },
   {
     title: "Eigene Projekte",
-    tag: "Kamera · Schnitt",
-    desc: "Eigene Videos, zum Beispiel eine Wanderung auf der Rax, gefilmt mit einem Camcorder.",
+    tag: "Kamera // Schnitt",
+    desc: "Eigene Videos",
     link: "eigene-projekte.html",
     button: "Eigene Projekte ansehen",
     video: "https://www.youtube.com/watch?v=vT3MRQhhAek",
